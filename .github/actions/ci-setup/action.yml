@@ -11,14 +11,14 @@ runs:
       shell: bash
 
     - name: Setup Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version: "24"
         cache: yarn
         cache-dependency-path: "**/yarn.lock"
 
     - name: Setup Go
-      uses: actions/setup-go@v6
+      uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
       with:
         go-version-file: "go.mod"
         # The Go caches are managed by the explicit cache steps below.
@@ -46,7 +46,7 @@ runs:
         tool: cbindgen@0.29
 
     - name: Cache Go build
-      uses: actions/cache@v5
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: ~/.cache/go-build
         # github.sha prevents exact-key hits, which would skip the save and
@@ -58,7 +58,7 @@ runs:
           ${{ runner.os }}-go-
 
     - name: Cache Go modules
-      uses: actions/cache@v5
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: ~/go/pkg/mod
         # The module cache is determined by go.sum, so an exact key suffices.
@@ -67,7 +67,7 @@ runs:
 
     # Crate sources are immutable, so stale restores are safe.
     - name: Cache Cargo registry
-      uses: actions/cache@v5
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: |
           ~/.cargo/registry/index/
@@ -78,7 +78,7 @@ runs:
 
     - name: Cache cbrotli
       id: cache-cbrotli
-      uses: actions/cache@v5
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: |
           target/include/brotli/
